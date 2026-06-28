@@ -1,0 +1,48 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Resources | brainrot.ai{% endblock %}
+
+{% block content %}
+<section id="resources-top" class="hero hero-small">
+  <p class="eyebrow">Resource Hub</p>
+  <h1>Collect, organize, and reuse references faster.</h1>
+  <p class="lead">
+    Curated resources for analytics, AI, engineering, and practical implementation.
+  </p>
+</section>
+
+<section class="panel contact-panel toolbar-panel">
+  <h2>Library Controls</h2>
+  <div class="toolbar-row">
+    <input type="search" class="toolbar-input" placeholder="Search title, description, tags, or URL">
+    <div class="chip-row">
+      <button class="chip-btn is-active" type="button">All</button>
+      <button class="chip-btn" type="button">AI</button>
+      <button class="chip-btn" type="button">Travel Tech</button>
+      <button class="chip-btn" type="button">Engineering</button>
+    </div>
+  </div>
+</section>
+
+<section id="resource-library" class="panel contact-panel">
+  <h2>Resource Library</h2>
+  <div class="section-stack">
+    <article class="stack-item">
+      <h3>AI</h3>
+      <p>Model docs, prompt design references, and practical implementation guides.</p>
+      <div class="hero-actions"><a class="btn btn-soft" href="/contact/" data-nav>Open Resource</a></div>
+    </article>
+    <article class="stack-item">
+      <h3>Travel Tech</h3>
+      <p>Mapping, demand forecasting, and digital planning toolkits.</p>
+      <div class="hero-actions"><a class="btn btn-soft" href="/contact/" data-nav>Open Resource</a></div>
+    </article>
+    <article class="stack-item">
+      <h3>Engineering</h3>
+      <p>Backend architecture, frontend systems, and API best practices.</p>
+      <div class="hero-actions"><a class="btn btn-soft" href="/contact/" data-nav>Open Resource</a></div>
+    </article>
+  </div>
+</section>
+{% endblock %}
+

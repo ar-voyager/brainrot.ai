@@ -1,0 +1,70 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Projects | brainrot.ai{% endblock %}
+
+{% block content %}
+<section id="projects-top" class="hero hero-small">
+  <p class="eyebrow">Project Library</p>
+  <h1>Simple work, clear outcomes, and easy exploration.</h1>
+  <p class="lead">
+    Search, filter, and review selected research, machine learning, and analytics projects.
+  </p>
+</section>
+
+<section class="panel contact-panel toolbar-panel">
+  <h2>Controls</h2>
+  <div class="toolbar-row">
+    <input type="search" class="toolbar-input" placeholder="Search title, skill, or keyword">
+    <div class="chip-row">
+      <button class="chip-btn is-active" type="button">All</button>
+      <button class="chip-btn" type="button">Research</button>
+      <button class="chip-btn" type="button">ML</button>
+      <button class="chip-btn" type="button">Marketing</button>
+      <button class="chip-btn" type="button">Industrial</button>
+    </div>
+  </div>
+</section>
+
+<section id="project-highlights" class="showcase-section projects-highlights">
+  <div class="section-heading">
+    <p class="eyebrow">Project Highlights</p>
+    <h2>Work that turns data into decisions.</h2>
+    <p class="section-lead">Selected projects across research, machine learning, and analytics.</p>
+  </div>
+  <div class="project-highlight-grid">
+    <article class="project-card">
+      <span class="project-tag">Research</span>
+      <h3>User Pain Point Discovery</h3>
+      <p>Structured interviews and behavioral analysis to uncover friction and inform product direction.</p>
+      <ul class="project-meta">
+        <li>Qualitative analysis</li>
+        <li>Survey design</li>
+        <li>Insight synthesis</li>
+      </ul>
+      <a class="btn btn-soft btn-sm" href="/contact/" data-nav>View Details</a>
+    </article>
+    <article class="project-card project-card--featured">
+      <span class="project-tag">Machine Learning</span>
+      <h3>Reproducible ML Pipelines</h3>
+      <p>End-to-end training, evaluation, and monitoring workflows built for real deployment constraints.</p>
+      <ul class="project-meta">
+        <li>Model validation</li>
+        <li>Feature engineering</li>
+        <li>MLOps ready</li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="/contact/" data-nav>View Details</a>
+    </article>
+    <article class="project-card">
+      <span class="project-tag">Analytics</span>
+      <h3>Marketing Attribution</h3>
+      <p>Growth and channel reporting designed for stakeholders who need clear, actionable numbers.</p>
+      <ul class="project-meta">
+        <li>Attribution models</li>
+        <li>Dashboards</li>
+        <li>ROI tracking</li>
+      </ul>
+      <a class="btn btn-soft btn-sm" href="/contact/" data-nav>View Details</a>
+    </article>
+  </div>
+</section>
+{% endblock %}
