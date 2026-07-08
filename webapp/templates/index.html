@@ -1,10 +1,13 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 
 {% block title %}Home | brainrot.ai{% endblock %}
 
 {% block content %}
-<section id="home-content" class="hero hero-small">
-  <p class="eyebrow">2026 | Traveller | AI</p>
+<div class="home-bg-canvas-container" aria-hidden="true">
+  <canvas id="jellyfishCanvas"></canvas>
+</div>
+<section id="home-content" class="hero hero-small reveal">
+  <p class="eyebrow">Artificial Intelligence, 2026</p>
   <h1>Turning data into decisions that move teams forward.</h1>
   <p class="lead">
     Glad to have you here. I build analytical systems, machine learning workflows,
@@ -12,11 +15,11 @@
   </p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="/contact/" data-nav>Let's talk</a>
-    <a class="btn btn-soft" href="/projects/" data-nav>Explore Projects</a>
+    <!-- <a class="btn btn-soft" href="/projects/" data-nav>Explore Projects</a> -->
   </div>
 </section>
 
-<section id="what-i-bring" class="showcase-section bring-section">
+<section id="what-i-bring" class="showcase-section bring-section reveal">
   <div class="section-heading">
     <p class="eyebrow">What I Bring</p>
     <h2>From raw signals to decisions people trust.</h2>
@@ -68,7 +71,7 @@
   </div>
 </section>
 
-<section id="education" class="showcase-section education-showcase">
+<section id="education" class="showcase-section education-showcase reveal">
   <div class="section-heading section-heading--split">
     <div>
       <p class="eyebrow">Education</p>
@@ -107,54 +110,56 @@
   </div>
 </section>
 
-<section id="about-1" class="showcase-section about-board">
-  <div class="about-inner">
-    <div class="about-copy-block">
-      <p class="eyebrow">About</p>
-      <h2>Clarity in the noise.</h2>
-      <p class="section-lead">I solve ambiguous problems end-to-end — from framing the question to delivering results teams actually use.</p>
-      <p>
-        I enjoy solving ambiguous problems end-to-end: framing the question, working with messy data,
-        choosing the right model, and explaining results so they can be used instead of shelved.
-      </p>
-      <blockquote class="about-quote">
-        "Good analysis doesn't just answer questions — it changes what teams decide to do next."
-      </blockquote>
-    </div>
-    <div class="about-metrics">
-      <article class="skill-pill">
-        <span class="skill-icon" aria-hidden="true">Py</span>
-        <div>
-          <strong>Python</strong>
-          <span>Analysis, modeling, automation</span>
-        </div>
-      </article>
-      <article class="skill-pill">
-        <span class="skill-icon" aria-hidden="true">SQL</span>
-        <div>
-          <strong>SQL</strong>
-          <span>Data extraction and validation</span>
-        </div>
-      </article>
-      <article class="skill-pill">
-        <span class="skill-icon" aria-hidden="true">Tb</span>
-        <div>
-          <strong>Tableau</strong>
-          <span>Decision-ready visual stories</span>
-        </div>
-      </article>
-      <article class="skill-pill">
-        <span class="skill-icon" aria-hidden="true">ML</span>
-        <div>
-          <strong>Machine Learning</strong>
-          <span>Useful models, not black boxes</span>
-        </div>
-      </article>
+<section id="about-1" class="showcase-section reveal">
+  <div class="about-board">
+    <div class="about-inner">
+      <div class="about-copy-block">
+        <p class="eyebrow">About</p>
+        <h2>Clarity in the noise.</h2>
+        <p class="section-lead">I solve ambiguous problems end-to-end — from framing the question to delivering results teams actually use.</p>
+        <p>
+          I enjoy solving ambiguous problems end-to-end: framing the question, working with messy data,
+          choosing the right model, and explaining results so they can be used instead of shelved.
+        </p>
+        <blockquote class="about-quote">
+          "Good analysis doesn't just answer questions — it changes what teams decide to do next."
+        </blockquote>
+      </div>
+      <div class="about-metrics">
+        <article class="skill-pill">
+          <span class="skill-icon" aria-hidden="true">Py</span>
+          <div>
+            <strong>Python</strong>
+            <span>Analysis, modeling, automation</span>
+          </div>
+        </article>
+        <article class="skill-pill">
+          <span class="skill-icon" aria-hidden="true">SQL</span>
+          <div>
+            <strong>SQL</strong>
+            <span>Data extraction and validation</span>
+          </div>
+        </article>
+        <article class="skill-pill">
+          <span class="skill-icon" aria-hidden="true">Tb</span>
+          <div>
+            <strong>Tableau</strong>
+            <span>Decision-ready visual stories</span>
+          </div>
+        </article>
+        <article class="skill-pill">
+          <span class="skill-icon" aria-hidden="true">ML</span>
+          <div>
+            <strong>Machine Learning</strong>
+            <span>Useful models, not black boxes</span>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="connect-home" class="showcase-section connect-strip">
+<!-- <section id="connect-home" class="showcase-section connect-strip reveal">
   <div class="connect-strip-inner">
     <div class="connect-strip-copy">
       <p class="eyebrow">Connect</p>
@@ -175,5 +180,5 @@
       </div>
     </div>
   </div>
-</section>
+</section> -->
 {% endblock %}

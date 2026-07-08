@@ -1,18 +1,14 @@
-﻿(() => {
-  const menuToggle = document.getElementById("menuToggle");
+(() => {
   const sidebar = document.getElementById("sidebar");
-  const sidebarBackdrop = document.getElementById("sidebarBackdrop");
   const pageContent = document.getElementById("pageContent");
-  const COLLAPSE_KEY = "sidebarCollapsed";
   const THEME_KEY = "siteTheme";
   const DESKTOP_MIN = 1201;
-  const EXPANDED_DEFAULT_MIN = 1281;
   let authState = { authenticated: false, userId: "" };
   let authMode = "signup";
   let pendingProtectedUrl = "";
   const isDevBypass = () => document.body.getAttribute("data-dev-bypass") === "1";
 
-  if (!menuToggle || !sidebar || !pageContent) return;
+  if (!sidebar || !pageContent) return;
 
   const csrfToken = () => {
     const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
@@ -21,22 +17,10 @@
 
   const setSidebarOpen = (open) => {
     document.body.classList.toggle("sidebar-open", open);
-    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
   };
   const isMobile = () => window.innerWidth < DESKTOP_MIN;
-  const setSidebarCollapsed = (collapsed) => {
-    document.body.classList.toggle("sidebar-collapsed", collapsed);
-    sessionStorage.setItem(COLLAPSE_KEY, collapsed ? "1" : "0");
-  };
   const syncSidebarMode = () => {
-    if (isMobile()) {
-      setSidebarOpen(false);
-      document.body.classList.remove("sidebar-collapsed");
-      return;
-    }
-    const stored = sessionStorage.getItem(COLLAPSE_KEY);
-    if (stored === "1" || stored === "0") return setSidebarCollapsed(stored === "1");
-    setSidebarCollapsed(window.innerWidth < EXPANDED_DEFAULT_MIN);
+    // Sidebar is permanently compact, no-op
   };
 
   const scrollToHash = (hash) => {
@@ -81,20 +65,10 @@
     themeToggle.setAttribute("data-bound", "1");
     themeToggle.addEventListener("click", (event) => {
       event.stopPropagation();
-      themeToggle.classList.toggle("is-open");
-      themeToggle.setAttribute("aria-expanded", themeToggle.classList.contains("is-open") ? "true" : "false");
       const nextTheme = document.body.classList.contains("dark-theme") ? "light" : "dark";
       localStorage.setItem(THEME_KEY, nextTheme);
       applyTheme(nextTheme);
     });
-  };
-
-  const closeThemeButton = (event) => {
-    const themeToggle = document.getElementById("themeToggle");
-    if (!themeToggle || !themeToggle.classList.contains("is-open")) return;
-    if (event.target instanceof Node && themeToggle.contains(event.target)) return;
-    themeToggle.classList.remove("is-open");
-    themeToggle.setAttribute("aria-expanded", "false");
   };
 
   const openLoginModal = () => {
@@ -326,6 +300,16 @@
   const bindPageFeatures = () => {
     bindCopyEmail();
     bindContactForm();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   };
 
   const replaceHomeThemeToggle = (nextDoc) => {
@@ -355,6 +339,7 @@
     bindAuthEvents();
     bindPageFeatures();
     setActiveLinks();
+    startJellyfishAnimation();
     if (url.hash) scrollToHash(url.hash);
     else window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -403,28 +388,16 @@
     loadPage(url, true);
   };
 
-  menuToggle.addEventListener("click", () => {
-    if (isMobile()) setSidebarOpen(!document.body.classList.contains("sidebar-open"));
-    else setSidebarCollapsed(!document.body.classList.contains("sidebar-collapsed"));
-  });
-
   document.addEventListener("click", handleNavClick);
-  document.addEventListener("click", closeThemeButton);
   sidebar.addEventListener("click", (event) => {
     if (!isMobile()) return;
     if (event.target instanceof Element && event.target.closest("a[data-nav]")) setSidebarOpen(false);
   });
-  if (sidebarBackdrop) sidebarBackdrop.addEventListener("click", () => setSidebarOpen(false));
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     setSidebarOpen(false);
     closeLoginModal();
-    const themeToggle = document.getElementById("themeToggle");
-    if (themeToggle) {
-      themeToggle.classList.remove("is-open");
-      themeToggle.setAttribute("aria-expanded", "false");
-    }
   });
 
   window.addEventListener("resize", syncSidebarMode);
@@ -438,6 +411,158 @@
   bindPageFeatures();
   fetchAuthStatus();
   setActiveLinks();
+  startJellyfishAnimation();
+
+  // Jellyfish Particle Animation Definition
+  let jellyfish = {
+    x: 0,
+    y: 0,
+    radius: 65,
+    pulsePhase: 0,
+    driftAngle: -Math.PI / 3,
+    driftSpeed: 0.35,
+    particles: []
+  };
+  let jellyfishAnimationId = null;
+
+  function initJellyfish(canvas) {
+    jellyfish.x = canvas.width * 0.75;
+    jellyfish.y = canvas.height * 0.7;
+    jellyfish.pulsePhase = Math.random() * Math.PI;
+    jellyfish.particles = [];
+
+    const capCount = 120;
+    const tentacleCount = 5;
+    const segmentsPerTentacle = 25;
+
+    for (let i = 0; i < capCount; i++) {
+      const angle = -Math.PI + (i / capCount) * Math.PI;
+      jellyfish.particles.push({
+        type: "cap",
+        angle: angle,
+        x: jellyfish.x + Math.cos(angle) * jellyfish.radius,
+        y: jellyfish.y + Math.sin(angle) * jellyfish.radius * 0.6,
+        vx: 0,
+        vy: 0,
+        size: 1.2 + Math.random() * 1.5
+      });
+    }
+
+    for (let t = 0; t < tentacleCount; t++) {
+      const baseX = -jellyfish.radius * 0.7 + (t / (tentacleCount - 1)) * jellyfish.radius * 1.4;
+      for (let s = 0; s < segmentsPerTentacle; s++) {
+        const ratio = s / segmentsPerTentacle;
+        jellyfish.particles.push({
+          type: "tentacle",
+          tentacleIndex: t,
+          segmentIndex: s,
+          baseX: baseX,
+          x: jellyfish.x + baseX,
+          y: jellyfish.y + s * 8,
+          vx: 0,
+          vy: 0,
+          size: 0.9 + Math.random() * 1.2
+        });
+      }
+    }
+  }
+
+  function updateJellyfish(canvas) {
+    jellyfish.pulsePhase += 0.012;
+    const pulse = Math.pow(Math.sin(jellyfish.pulsePhase) * 0.5 + 0.5, 2);
+
+    const pulseDeriv = Math.sin(jellyfish.pulsePhase) * Math.cos(jellyfish.pulsePhase);
+    const thrust = Math.max(0, pulseDeriv) * 1.5;
+
+    const angle = jellyfish.driftAngle + Math.sin(jellyfish.pulsePhase * 0.4) * 0.15;
+    jellyfish.x += Math.cos(angle) * (jellyfish.driftSpeed + thrust);
+    jellyfish.y += Math.sin(angle) * (jellyfish.driftSpeed + thrust);
+
+    const margin = 160;
+    if (jellyfish.x < -margin) jellyfish.x = canvas.width + margin;
+    if (jellyfish.x > canvas.width + margin) jellyfish.x = -margin;
+    if (jellyfish.y < -margin) jellyfish.y = canvas.height + margin;
+    if (jellyfish.y > canvas.height + margin) jellyfish.y = -margin;
+
+    const rx = jellyfish.radius * (1.0 - 0.24 * pulse);
+    const ry = jellyfish.radius * 0.55 * (1.0 + 0.18 * pulse);
+
+    const ctx = canvas.getContext("2d");
+    const isDark = document.body.classList.contains("dark-theme");
+    ctx.fillStyle = isDark ? "rgba(255, 255, 255, 0.5)" : "rgba(0, 0, 0, 0.65)";
+
+    for (let p of jellyfish.particles) {
+      let targetX = jellyfish.x;
+      let targetY = jellyfish.y;
+
+      if (p.type === "cap") {
+        targetX += Math.cos(p.angle) * rx;
+        targetY += Math.sin(p.angle) * ry;
+        targetY += Math.cos(p.angle * 2) * 5 * (1.0 - pulse);
+      } else if (p.type === "tentacle") {
+        const ratio = p.segmentIndex / 25;
+        const baseX = p.baseX * (1.0 - 0.28 * pulse);
+        const wave = Math.sin(jellyfish.pulsePhase * 2.2 - ratio * 3.8 + p.tentacleIndex) * 14 * ratio;
+        targetX += baseX + wave;
+        targetY += ry + p.segmentIndex * 7.5 + Math.cos(jellyfish.pulsePhase * 2 - ratio * 2) * 6;
+      }
+
+      const dx = targetX - p.x;
+      const dy = targetY - p.y;
+
+      const springForce = 0.045;
+      const friction = 0.86;
+
+      p.vx += dx * springForce;
+      p.vy += dy * springForce;
+      p.vx *= friction;
+      p.vy *= friction;
+
+      p.x += p.vx + (Math.random() - 0.5) * 0.25;
+      p.y += p.vy + (Math.random() - 0.5) * 0.25;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function startJellyfishAnimation() {
+    if (jellyfishAnimationId) {
+      cancelAnimationFrame(jellyfishAnimationId);
+      jellyfishAnimationId = null;
+    }
+
+    const canvas = document.getElementById("jellyfishCanvas");
+    if (!canvas) return;
+
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    initJellyfish(canvas);
+
+    const tick = () => {
+      if (!document.getElementById("jellyfishCanvas")) {
+        window.removeEventListener("resize", resizeCanvas);
+        jellyfishAnimationId = null;
+        return;
+      }
+
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      updateJellyfish(canvas);
+
+      jellyfishAnimationId = requestAnimationFrame(tick);
+    };
+
+    jellyfishAnimationId = requestAnimationFrame(tick);
+  }
 })();
 
 
